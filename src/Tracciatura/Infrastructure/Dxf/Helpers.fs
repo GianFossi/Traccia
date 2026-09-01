@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: Common DXF group-code commands, formatting and text file helpers.
+
 namespace Tracciatura.Infrastructure.Dxf
 
 open System

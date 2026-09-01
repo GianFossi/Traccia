@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: Serilog setup and shell-stage activity logging helpers.
+
 namespace Tracciatura.Infrastructure
 
 open System

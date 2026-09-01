@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: Domain diagnostic message codes, severities and text rendering.
+
 namespace Tracciatura.Domain
 
 /// <summary>

@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: Unit-of-measure declarations used by the unit conversion catalogue.
+
 namespace Tracciatura.Domain
 
 open Microsoft.FSharp.Data.UnitSystems.SI.UnitSymbols

@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: Minimal property-change notification base class for MVVM view models.
+
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 

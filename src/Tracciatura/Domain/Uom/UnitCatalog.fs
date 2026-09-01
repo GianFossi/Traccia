@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: Process unit catalogue for quantities not covered by the presentation library.
+
 namespace Tracciatura.Domain
 
 open Microsoft.FSharp.Reflection

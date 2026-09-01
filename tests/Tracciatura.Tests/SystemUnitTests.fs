@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: Unit tests for system units, unit interop and the public domain facade.
+
 namespace Tracciatura.Tests
 
 open Tracciatura.Domain

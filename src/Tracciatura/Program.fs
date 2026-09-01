@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: CLI orchestration for running the tubesheet layout workflow and writing outputs.
+
 namespace Tracciatura
 
 open System

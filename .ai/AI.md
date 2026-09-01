@@ -34,8 +34,14 @@ the profile.
 
 ## Log
 
+- **2026-09-01** — Organized domain files into dedicated folders:
+  `Domain/Types/` now separates core input (`Domain.fs`), workflow (`Workflow.fs`),
+  stored results (`Results.fs`) and diagnostics (`Diagnostics.fs`); messages live in
+  `Domain/Messages/Messages.fs`. The public DLL calculation pipeline now lives in
+  `Domain/Pipelines/LayoutGeneration/Pipeline.fs`, with parsing, validation,
+  normalization and generation split into neighboring files.
 - **2026-09-01** — Implemented the AutoLISP-inspired tubesheet workflow in
-  `Domain/Pipeline.fs`: TEMA/Diamond generation, centering mode, OTL/ITL,
+  `Domain/Pipelines/LayoutGeneration/`: TEMA/Diamond generation, centering mode, OTL/ITL,
   tube-count limiting, combined limit mode, pass-lanes, radial ordering and row
   counts. `DomainApi` now exposes `RunWorkflow`; JSON/API reports include the
   workflow metadata; DXF output writes OTL/ITL layers.

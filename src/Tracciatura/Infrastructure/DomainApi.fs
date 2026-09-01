@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: C#-callable facade for domain defaults, workflow execution and DXF text output.
+
 namespace Tracciatura.Infrastructure
 
 open Tracciatura.Domain

@@ -54,7 +54,7 @@ module boundaries:
 
 | Standard module | Here |
 |---|---|
-| Domain / Calculations | `Domain/Pipeline.fs`, `Domain/Types.fs` |
+| Domain / Calculations | `Domain/Pipelines/LayoutGeneration/Pipeline.fs`, `Domain/Pipelines/LayoutGeneration/*.fs`, `Domain/Types/*.fs`, `Domain/Messages/Messages.fs` |
 | Units | `Domain/Uom/Measures.fs`, `Domain/Uom/UnitSets.fs`, `Domain/Uom/UnitCatalog.fs`, `Domain/Uom/SystemUnits.fs` |
 | Application / Orchestration | `Program.fs` |
 | Persistence / Infrastructure | `Infrastructure/Contracts.fs`, `Infrastructure/FileSystem.fs`, `Infrastructure/Dxf.fs` |

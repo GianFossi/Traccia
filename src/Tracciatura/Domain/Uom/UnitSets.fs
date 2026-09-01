@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: SI_ASME_Unicode unit set constants and conversion functions.
+
 namespace Tracciatura.Domain
 
 open Microsoft.FSharp.Data.UnitSystems.SI.UnitSymbols

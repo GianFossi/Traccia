@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: WPF view model for tubesheet layout inputs, results and DXF export.
+
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows.Input;

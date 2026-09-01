@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: Bridge between domain unit declarations and NumericInput unit metadata/conversion.
+
 namespace Tracciatura.Infrastructure
 
 open System

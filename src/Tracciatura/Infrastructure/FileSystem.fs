@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: File-system JSON helpers for input and run report payloads.
+
 namespace Tracciatura.Infrastructure
 
 open System

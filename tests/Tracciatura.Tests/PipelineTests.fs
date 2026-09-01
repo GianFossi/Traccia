@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: Unit tests for the tubesheet layout workflow and configuration persistence.
+
 namespace Tracciatura.Tests
 
 open System.IO

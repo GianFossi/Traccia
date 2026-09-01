@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: Boundary DTOs and adapters between transport payloads and domain values.
+
 namespace Tracciatura.Infrastructure
 
 open Tracciatura.Domain

@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: System unit declarations for stored engineering quantities.
+
 namespace Tracciatura.Domain
 
 open Microsoft.FSharp.Reflection

@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: ICommand adapter for binding view-model actions to WPF controls.
+
 using System.Windows.Input;
 
 namespace Tracciatura.App.Mvvm;

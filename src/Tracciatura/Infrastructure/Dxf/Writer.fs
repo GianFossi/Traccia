@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: ASCII DXF writer for calculated tubesheet layout results.
+
 namespace Tracciatura.Infrastructure.Dxf
 
 open System.Text

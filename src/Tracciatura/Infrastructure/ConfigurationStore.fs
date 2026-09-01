@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: JSON persistence for domain defaults, procedure options and paths.
+
 namespace Tracciatura.Infrastructure
 
 open System

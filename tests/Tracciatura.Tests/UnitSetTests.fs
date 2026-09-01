@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: Unit tests for SI_ASME_Unicode unit-set constants and conversions.
+
 namespace Tracciatura.Tests
 
 open Tracciatura.Domain

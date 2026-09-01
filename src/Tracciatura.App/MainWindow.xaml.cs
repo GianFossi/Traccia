@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: WPF main window composition for binding the tubesheet layout view model.
+
 using System.Windows;
 using Tracciatura.App.ViewModels;
 

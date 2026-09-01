@@ -1,3 +1,7 @@
+// Author: Gianluca Anfossi
+// Created: 2026-09-01
+// Purpose: Domain-owned default geometry, procedure options and file paths.
+
 namespace Tracciatura.Domain
 
 /// <summary>

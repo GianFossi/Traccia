@@ -65,9 +65,16 @@ src/Tracciatura/
    Domain/Uom/UnitCatalog.fs    process unit families the presentation library lacks
    Domain/Uom/SystemUnits.fs    the unit each stored quantity is expressed in
    Domain/Configuration/Defaults.fs  default values, options and paths
-   Domain/Types.fs              domain records and typed errors
-   Domain/Messages.fs           domain diagnostic messages
-   Domain/Pipeline.fs           pure tubesheet layout pipeline
+   Domain/Types/Domain.fs       core domain input types
+   Domain/Types/Workflow.fs     workflow option and intermediate-step types
+   Domain/Types/Results.fs      result storage types
+   Domain/Types/Diagnostics.fs  diagnostic error and warning types
+   Domain/Messages/Messages.fs  domain diagnostic messages
+   Domain/Pipelines/LayoutGeneration/Parsing.fs       workflow option parsing
+   Domain/Pipelines/LayoutGeneration/Validation.fs    input validation
+   Domain/Pipelines/LayoutGeneration/Normalization.fs normalized geometry
+   Domain/Pipelines/LayoutGeneration/Generation.fs    hole generation
+   Domain/Pipelines/LayoutGeneration/Pipeline.fs      public DLL calculation pipeline
    Infrastructure/Contracts.fs  DTOs at the process boundary
    Infrastructure/Dxf/Helpers.fs  common DXF commands and file helpers
    Infrastructure/Dxf/Writer.fs   ASCII DXF serializer for generated layouts
