@@ -1,0 +1,243 @@
+<Window x:Class="TubeSheetApp.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:TubeSheetApp.ViewModels"
+        Title="TubeSheet Pattern Designer – HEX / WHB / PGC"
+        Height="750" Width="1200"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Window.Resources>
+        <Style x:Key="SectionHeader" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,10,0,4"/>
+            <Setter Property="Foreground" Value="#1A5276"/>
+        </Style>
+        <Style x:Key="InputLabel" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,2"/>
+        </Style>
+        <Style x:Key="InputBox" TargetType="TextBox">
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Padding" Value="3,2"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="380"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" BorderBrush="#BDC3C7" BorderThickness="0,0,1,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Tube Sheet Geometry" Style="{StaticResource SectionHeader}"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="40"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/><RowDefinition/><RowDefinition/>
+                            <RowDefinition/><RowDefinition/><RowDefinition/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Tube OD" Style="{StaticResource InputLabel}"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding TubeOD, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="mm" Style="{StaticResource InputLabel}"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Pitch" Style="{StaticResource InputLabel}"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Pitch, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="mm" Style="{StaticResource InputLabel}"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Tubesheet Ø" Style="{StaticResource InputLabel}"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding TubeSheetDiameter, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="2" Text="mm" Style="{StaticResource InputLabel}"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Pattern" Style="{StaticResource InputLabel}"/>
+                        <ComboBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2"
+                                  ItemsSource="{Binding PatternOptions}"
+                                  SelectedItem="{Binding SelectedPattern}"
+                                  Margin="2"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Passes" Style="{StaticResource InputLabel}"/>
+                        <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding NumberOfPasses, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"/>
+                        <TextBlock Grid.Row="4" Grid.Column="2" Text="–" Style="{StaticResource InputLabel}"/>
+
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Pass Part. Width" Style="{StaticResource InputLabel}"/>
+                        <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding PassPartitionWidth, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"/>
+                        <TextBlock Grid.Row="5" Grid.Column="2" Text="mm" Style="{StaticResource InputLabel}"/>
+                    </Grid>
+
+                    <TextBlock Text="Bundle / Shell Geometry" Style="{StaticResource SectionHeader}"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="40"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/><RowDefinition/><RowDefinition/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Shell ID" Style="{StaticResource InputLabel}"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding ShellID, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="mm" Style="{StaticResource InputLabel}"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Tube ID" Style="{StaticResource InputLabel}"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding TubeID, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="mm" Style="{StaticResource InputLabel}"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Tube Length" Style="{StaticResource InputLabel}"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding TubeLength, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="2" Text="mm" Style="{StaticResource InputLabel}"/>
+                    </Grid>
+
+                    <TextBlock Text="Shell-Side Fluid" Style="{StaticResource SectionHeader}"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="55"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/><RowDefinition/><RowDefinition/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Density" Style="{StaticResource InputLabel}"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding ShellFluidDensity, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="kg/m³" Style="{StaticResource InputLabel}"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Nozzle ID" Style="{StaticResource InputLabel}"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding ShellNozzleID, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="mm" Style="{StaticResource InputLabel}"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Flow rate" Style="{StaticResource InputLabel}"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding ShellFluidFlowrate, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="2" Text="kg/s" Style="{StaticResource InputLabel}"/>
+                    </Grid>
+
+                    <TextBlock Text="Tube-Side Fluid" Style="{StaticResource SectionHeader}"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="55"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/><RowDefinition/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Density" Style="{StaticResource InputLabel}"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding TubeFluidDensity, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="kg/m³" Style="{StaticResource InputLabel}"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Flow rate" Style="{StaticResource InputLabel}"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding TubeFluidFlowrate, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="kg/s" Style="{StaticResource InputLabel}"/>
+                    </Grid>
+
+                    <Button Content="▶  Calculate" Command="{Binding CalculateCommand}"
+                            Margin="0,16,0,4" Padding="8,6"
+                            Background="#2980B9" Foreground="White" FontWeight="Bold"
+                            BorderThickness="0"/>
+
+                    <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap"
+                               Foreground="#555" FontStyle="Italic" Margin="0,4"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="Tubesheet Pattern View"
+                       FontWeight="Bold" Margin="8,6" Foreground="#1A5276"/>
+            <Border Grid.Row="1" Background="#F8F9FA" BorderBrush="#BDC3C7" BorderThickness="1" Margin="4">
+                <Canvas x:Name="TubeCanvas" ClipToBounds="True"
+                        Background="White"
+                        SizeChanged="TubeCanvas_SizeChanged"/>
+            </Border>
+        </Grid>
+
+        <Border Grid.Column="2" BorderBrush="#BDC3C7" BorderThickness="1,0,0,0">
+            <Grid Margin="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Results" FontWeight="Bold"
+                           FontSize="13" Foreground="#1A5276" Margin="0,6,0,8"/>
+
+                <StackPanel Grid.Row="1">
+                    <Grid Margin="0,2">
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <TextBlock Text="Number of tubes:"/>
+                        <TextBlock Grid.Column="1" Text="{Binding NumberOfTubes}" FontWeight="Bold"/>
+                    </Grid>
+                    <Grid Margin="0,2">
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <TextBlock Text="Pitch / OD ratio:"/>
+                        <TextBlock Grid.Column="1" Text="{Binding PitchToODRatio, StringFormat=F3}" FontWeight="Bold"/>
+                    </Grid>
+                    <Grid Margin="0,2">
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <TextBlock Text="Ligament efficiency η:"/>
+                        <TextBlock Grid.Column="1" Text="{Binding LigamentEfficiency, StringFormat=P1}" FontWeight="Bold"/>
+                    </Grid>
+                    <Separator Margin="0,8"/>
+                    <TextBlock Text="TEMA / Design Checks" FontWeight="Bold" Foreground="#1A5276" Margin="0,0,0,4"/>
+                </StackPanel>
+
+                <DataGrid Grid.Row="2" ItemsSource="{Binding CheckResults}"
+                          AutoGenerateColumns="False" IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          RowHeaderWidth="0"
+                          FontSize="11"
+                          CanUserResizeColumns="True">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="Status" Width="40">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Status}"
+                                               Foreground="{Binding StatusColor}"
+                                               FontWeight="Bold"
+                                               HorizontalAlignment="Center"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Parameter" Binding="{Binding Parameter}" Width="*"/>
+                        <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="55"/>
+                        <DataGridTextColumn Header="Limit" Binding="{Binding Limit}" Width="55"/>
+                        <DataGridTextColumn Header="Unit" Binding="{Binding Unit}" Width="55"/>
+                    </DataGrid.Columns>
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Status}" Value="✘">
+                                    <Setter Property="Background" Value="#FDEDEC"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
