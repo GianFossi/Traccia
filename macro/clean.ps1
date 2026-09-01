@@ -10,10 +10,10 @@ $targets = @(
     (Join-Path $resolvedRoot "bin"),
     (Join-Path $resolvedRoot "obj"),
     (Join-Path $resolvedRoot "artifacts"),
-    (Join-Path $resolvedRoot "src\DemoSolution.Empty\bin"),
-    (Join-Path $resolvedRoot "src\DemoSolution.Empty\obj"),
-    (Join-Path $resolvedRoot "tests\DemoSolution.Empty.Tests\bin"),
-    (Join-Path $resolvedRoot "tests\DemoSolution.Empty.Tests\obj")
+    (Join-Path $resolvedRoot "src\Tracciatura\bin"),
+    (Join-Path $resolvedRoot "src\Tracciatura\obj"),
+    (Join-Path $resolvedRoot "tests\Tracciatura.Tests\bin"),
+    (Join-Path $resolvedRoot "tests\Tracciatura.Tests\obj")
 )
 
 foreach ($target in $targets) {

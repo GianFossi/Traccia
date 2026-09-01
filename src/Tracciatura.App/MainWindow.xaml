@@ -1,0 +1,160 @@
+<Window x:Class="Tracciatura.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tracciatura - Tubesheet holes layout"
+        Height="720" Width="1040" MinHeight="600" MinWidth="900">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="0,4" />
+            <Setter Property="Padding" Value="5,3" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="0,4" />
+            <Setter Property="Padding" Value="4,2" />
+        </Style>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Width" Value="180" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,4,8,4" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="360" />
+            <ColumnDefinition Width="12" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Grid.Column="0">
+            <GroupBox DockPanel.Dock="Top" Header="Tubesheet geometry" Padding="10">
+                <StackPanel>
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="Name" />
+                        <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+                    </DockPanel>
+
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="Outer diameter (mm)" />
+                        <TextBox Text="{Binding OuterDiameter, UpdateSourceTrigger=PropertyChanged, StringFormat=G8}" />
+                    </DockPanel>
+
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="Edge clearance (mm)" />
+                        <TextBox Text="{Binding EdgeClearance, UpdateSourceTrigger=PropertyChanged, StringFormat=G8}" />
+                    </DockPanel>
+
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="Hole diameter (mm)" />
+                        <TextBox Text="{Binding HoleDiameter, UpdateSourceTrigger=PropertyChanged, StringFormat=G8}" />
+                    </DockPanel>
+
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="Pitch (mm)" />
+                        <TextBox Text="{Binding Pitch, UpdateSourceTrigger=PropertyChanged, StringFormat=G8}" />
+                    </DockPanel>
+
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="Major diagonal (mm)" />
+                        <TextBox Text="{Binding MajorDiagonal, UpdateSourceTrigger=PropertyChanged, StringFormat=G8}" />
+                    </DockPanel>
+
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="Minor diagonal (mm)" />
+                        <TextBox Text="{Binding MinorDiagonal, UpdateSourceTrigger=PropertyChanged, StringFormat=G8}" />
+                    </DockPanel>
+
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="Pattern" />
+                        <ComboBox ItemsSource="{Binding PatternOptions}"
+                                  SelectedItem="{Binding SelectedPattern}" />
+                    </DockPanel>
+
+                    <Button Content="Run layout" Command="{Binding CalculateCommand}"
+                            HorizontalAlignment="Left" Margin="0,12,0,0"
+                            Padding="18,5" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox DockPanel.Dock="Top" Header="DXF export" Padding="10" Margin="0,12,0,0">
+                <StackPanel>
+                    <DockPanel>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="DXF path" />
+                        <TextBox Text="{Binding ExportPath, UpdateSourceTrigger=PropertyChanged}" />
+                    </DockPanel>
+
+                    <Button Content="Export DXF" Command="{Binding ExportDxfCommand}"
+                            HorizontalAlignment="Left" Margin="0,8,0,0"
+                            Padding="18,5" />
+
+                    <TextBlock Text="{Binding ExportMessage}" TextWrapping="Wrap"
+                               Margin="0,8,0,0" Opacity="0.78" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox DockPanel.Dock="Top" Header="Validation" Padding="10" Margin="0,12,0,0"
+                      Visibility="{Binding HasErrors, Converter={StaticResource BoolToVisibility}}">
+                <ItemsControl ItemsSource="{Binding Errors}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" TextWrapping="Wrap"
+                                       Foreground="#B00020" Margin="0,2" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </GroupBox>
+
+            <ContentControl />
+        </DockPanel>
+
+        <DockPanel Grid.Column="2">
+            <GroupBox DockPanel.Dock="Top" Header="Result" Padding="10" Margin="0,0,0,12"
+                      Visibility="{Binding HasResult, Converter={StaticResource BoolToVisibility}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="140" />
+                        <ColumnDefinition Width="160" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" Text="{Binding Summary}" TextWrapping="Wrap"
+                               VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                        <TextBlock Text="Holes" Opacity="0.7" />
+                        <TextBlock Text="{Binding HoleCount}" FontSize="22" FontWeight="SemiBold" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Margin="12,0,0,0">
+                        <TextBlock Text="Usable radius (mm)" Opacity="0.7" />
+                        <TextBlock Text="{Binding UsableRadius, StringFormat=F3}" FontSize="22" FontWeight="SemiBold" />
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Header="Hole coordinates" Padding="10">
+                <DataGrid ItemsSource="{Binding Holes}"
+                          AutoGenerateColumns="False" IsReadOnly="True"
+                          HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                          RowHeaderWidth="0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="#" Width="60"
+                                            Binding="{Binding Index, Mode=OneWay}" />
+                        <DataGridTextColumn Header="Row" Width="70"
+                                            Binding="{Binding Row, Mode=OneWay}" />
+                        <DataGridTextColumn Header="Column" Width="80"
+                                            Binding="{Binding Column, Mode=OneWay}" />
+                        <DataGridTextColumn Header="X (mm)" Width="*"
+                                            Binding="{Binding X, Mode=OneWay, StringFormat=F3}" />
+                        <DataGridTextColumn Header="Y (mm)" Width="*"
+                                            Binding="{Binding Y, Mode=OneWay, StringFormat=F3}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
+        </DockPanel>
+    </Grid>
+</Window>

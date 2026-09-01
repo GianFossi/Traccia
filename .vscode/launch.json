@@ -8,7 +8,7 @@
       "preLaunchTask": "Debug DLL and/or App",
       "program": "dotnet",
       "args": [
-        "${workspaceFolder}/src/DemoSolution.Empty/bin/Debug/net10.0/DemoSolution.Empty.dll",
+        "${workspaceFolder}/src/Tracciatura/bin/Debug/net10.0/Tracciatura.dll",
         "--input",
         "${workspaceFolder}/inputs/sample-input.json",
         "--output",
@@ -25,7 +25,7 @@
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "Debug DLL and/or App",
-      "program": "${workspaceFolder}/src/DemoSolution.Empty/bin/Debug/net10.0/DemoSolution.Empty.exe",
+      "program": "${workspaceFolder}/src/Tracciatura/bin/Debug/net10.0/Tracciatura.exe",
       "args": [
         "--input",
         "${workspaceFolder}/inputs/sample-input.json",

@@ -5,7 +5,7 @@
 A units set maps an imperial *system* unit onto a metric *user* unit through a
 single multiplier: `userValue = systemValue * Constant`.
 
-The set is reproduced in [`Domain/UnitSets.fs`](../src/DemoSolution.Empty/Domain/UnitSets.fs)
+The set is reproduced in [`Domain/Uom/UnitSets.fs`](../src/Tracciatura/Domain/Uom/UnitSets.fs)
 as `UnitSet.table`, one entry per quantity, in declaration order.
 
 | Name | System unit | Constant | User unit |
@@ -83,7 +83,7 @@ Each unit is a distinct F# unit of measure, so the compiler refuses an implicit
 mix. Conversions go through `UnitSet.Convert`, which applies the table constant:
 
 ```fsharp
-open DemoSolution.Empty.Domain
+open Tracciatura.Domain
 
 let diameter = UnitSet.Convert.inchesToMillimetres 48.0<inch>       // 1219.2 mm
 let allowable = UnitSet.Convert.stressToMegapascals 20000.0<psi>    // 137.9 MPa

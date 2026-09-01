@@ -11,7 +11,7 @@ Runs the standalone demo solution with default folders.
 #>
 
 $root = Split-Path -Parent $PSScriptRoot
-$projectPath = Join-Path $root "src\DemoSolution.Empty\DemoSolution.Empty.fsproj"
+$projectPath = Join-Path $root "src\Tracciatura\Tracciatura.fsproj"
 
 if (-not $InputPath) {
     $InputPath = Join-Path $root "inputs\sample-input.json"

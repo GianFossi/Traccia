@@ -8,7 +8,7 @@ management); local tools come from .config/dotnet-tools.json.
 #>
 
 $root = Split-Path -Parent $PSScriptRoot
-$solutionPath = Join-Path $root "DemoSolution.Empty.sln"
+$solutionPath = Join-Path $root "Tracciatura.sln"
 
 dotnet restore $solutionPath
 

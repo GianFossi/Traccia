@@ -17,15 +17,15 @@ All notable changes to this project are recorded here. The format follows
   `Publish NuGet` and `Clean`, completing the `DOC-6` task set, each backed by
   a macro in `macro/`.
 - Launch configurations `Debug DLL`, `Debug App` and `Debug Attach`.
-- NuGet packaging metadata on `DemoSolution.Empty` and `macro/publish-nuget.ps1`,
+- NuGet packaging metadata on `Tracciatura` and `macro/publish-nuget.ps1`,
   which packs into `artifacts/nuget` and never pushes unless `-Source` is given.
 - `.ai/AI.md` project memory and the root pointers `AGENTS.md`, `CLAUDE.md` and
   `.github/copilot-instructions.md` (`DOC-3`).
 - The SI_ASME_Unicode units set: 21 typed quantities in
-  `Domain/UnitSets.fs`, the declared constants kept verbatim, an audit
+  `Domain/Uom/UnitSets.fs`, the declared constants kept verbatim, an audit
   against the exact conversion factors, and `docs/UNIT_SETS.md`.
 - This changelog.
-- `Domain/SystemUnits.fs`: the solution's system of units, declaring the one
+- `Domain/Uom/SystemUnits.fs`: the solution's system of units, declaring the one
   unit each stored quantity is expressed in, plus its physics family and
   default decimals. It is the single source the user interface reads.
 - `Infrastructure/UnitInterop.fs`: the only place that resolves those
@@ -38,12 +38,12 @@ All notable changes to this project are recorded here. The format follows
   value edited in the metric unit can be handed back to the domain.
 - `degFdiff` and `degCdiff` measures for temperature *differences*, so the
   compiler refuses to convert an interval as if it were a reading.
-- `src/DemoSolution.Empty.App`: a C# WPF shell over the same pipeline, MVVM
+- `src/Tracciatura.App`: a C# WPF shell over the same pipeline, MVVM
   with no framework, using `NumericInput.WPF` for unit aware numeric entry.
   Run it with `macro/run-app.ps1` or the "Run App" task.
 - `docs/SYSTEM_UNITS.md` describing the declaration, the traps in the unit
   catalogue and how units reach the user interface.
-- `Domain/UnitCatalog.fs`: this solution's own catalogue of process units, for
+- `Domain/Uom/UnitCatalog.fs`: this solution's own catalogue of process units, for
   the quantities `NumericInput.Core` does not carry. Fifteen families and 83
   units, covering temperature interval, specific heat, specific enthalpy,
   specific entropy, dynamic and kinematic viscosity, thermal diffusivity,
@@ -59,7 +59,7 @@ All notable changes to this project are recorded here. The format follows
 
 ### Changed
 
-- The `.ai/` instruction set now describes DemoSolution.Empty. It previously
+- The `.ai/` instruction set now describes Tracciatura. It previously
   held a verbatim copy of the WHB instruction files.
 - `macro/clean.ps1` also removes `artifacts/`.
 - `UnitSet` looks a row up through an indexed map instead of scanning the

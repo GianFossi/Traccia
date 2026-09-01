@@ -1,0 +1,32 @@
+{
+  "Defaults": {
+    "Name": "Tubesheet T-101",
+    "OuterDiameter": 600.0,
+    "EdgeClearance": 20.0,
+    "HoleDiameter": 19.05,
+    "Pitch": 25.4,
+    "MajorDiagonal": 420.0,
+    "MinorDiagonal": 260.0,
+    "Pattern": "TEMA 30",
+    "Centering": "TubeCenter",
+    "LimitMode": "OuterTubeLimit",
+    "OuterTubeLimit": 0.0,
+    "InnerTubeLimit": 0.0,
+    "TargetHoleCount": 0,
+    "PassLaneX": 0.0,
+    "PassLaneY": 0.0
+  },
+  "Options": {
+    "Pattern": "TEMA 30",
+    "RunOnExport": true,
+    "WriteReport": true,
+    "WriteDrawing": true
+  },
+  "Paths": {
+    "InputPath": "inputs/sample-input.json",
+    "OutputPath": "results/sample-output.json",
+    "DrawingPath": "results/tubesheet-layout.dxf",
+    "LogPath": "logs/run.log",
+    "ConfigurationPath": "inputs/domain-configuration.json"
+  }
+}

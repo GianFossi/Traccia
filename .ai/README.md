@@ -7,7 +7,7 @@ where each tool discovers them; they contain no rules.
 | File | Role |
 |---|---|
 | `AGENTS.md` | entry point: reading order, repository layout, build surface, repository conventions |
-| `AI_STARTER_INSTRUCTIONS.md` | DemoSolution.Empty profile: stack decisions, module map, declared exceptions |
+| `AI_STARTER_INSTRUCTIONS.md` | Tracciatura profile: stack decisions, module map, declared exceptions |
 | `AI.md` | append-only project memory: current state, pending work, decision log |
 | `AI_ENGINEERING_PROJECT_STANDARD.md` | project-independent engineering software standard v2.3, cited by stable rule id |
 

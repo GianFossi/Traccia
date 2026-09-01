@@ -1,7 +1,17 @@
 {
-  "name": "SampleCase",
-  "massFlowKgPerS": 2.0,
-  "specificHeatJPerKgK": 1000.0,
-  "inletTemperatureK": 450.0,
-  "outletTemperatureK": 400.0
+  "name": "Tubesheet T-101",
+  "outerDiameter": 600.0,
+  "edgeClearance": 20.0,
+  "holeDiameter": 19.05,
+  "pitch": 25.4,
+  "majorDiagonal": 420.0,
+  "minorDiagonal": 260.0,
+  "pattern": "TEMA 30",
+  "centering": "TubeCenter",
+  "limitMode": "OuterTubeLimit",
+  "outerTubeLimit": 0.0,
+  "innerTubeLimit": 0.0,
+  "targetHoleCount": 0,
+  "passLaneX": 0.0,
+  "passLaneY": 0.0
 }

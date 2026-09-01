@@ -1,7 +1,7 @@
 # AGENTS.md — entry point for AI assistants
 
 Persistent entry point for AI coding assistants (Claude, Codex, ChatGPT,
-GitHub Copilot, Cursor, and similar) working on **DemoSolution.Empty**.
+GitHub Copilot, Cursor, and similar) working on **Tracciatura**.
 
 Per `DOC-3` this file says only *what to read and in what order*, plus the
 repository conventions that are not already rules of the standard. It never
@@ -19,10 +19,9 @@ restates a rule that lives in `AI_ENGINEERING_PROJECT_STANDARD.md`.
 
 ## What this repository is
 
-A standalone F# scaffold for experiments, spikes and architecture-first work.
-It is deliberately small: one pure domain pipeline, one infrastructure shell,
-one test project. Its purpose is to start new work already compliant with the
-standard, not to host a production calculation.
+A standalone F# core plus C# WPF shell for generating tubesheet hole layout
+patterns and exporting them as DXF. It is deliberately small: one pure domain
+pipeline, one infrastructure shell, one app project and one test project.
 
 Scope, theory and implementation notes live in `docs/`.
 
@@ -46,10 +45,10 @@ Do not add new build tooling.
 Cross-platform equivalent:
 
 ```bash
-dotnet restore DemoSolution.Empty.sln
-dotnet build   DemoSolution.Empty.sln -c Release
-dotnet test    DemoSolution.Empty.sln -c Release
-dotnet run --project src/DemoSolution.Empty -- --input inputs/sample-input.json --output results/sample-output.json --log logs/run.log
+dotnet restore Tracciatura.sln
+dotnet build   Tracciatura.sln -c Release
+dotnet test    Tracciatura.sln -c Release
+dotnet run --project src/Tracciatura -- --input inputs/sample-input.json --output results/sample-output.json --dxf results/tubesheet-layout.dxf --log logs/run.log
 ```
 
 Debugging is driven from `.vscode/launch.json`: `Debug DLL` runs the managed
@@ -60,26 +59,31 @@ as their pre-launch step.
 ## Repository layout (canonical)
 
 ```text
-src/DemoSolution.Empty/
-  Domain/Measures.fs         units of measure, SI and imperial
-  Domain/UnitSets.fs         SI_ASME_Unicode units set, both conversion directions
-  Domain/UnitCatalog.fs      process unit families the presentation library lacks
-  Domain/SystemUnits.fs      the unit each stored quantity is expressed in
-  Domain/Types.fs            domain records and typed errors
-  Domain/Pipeline.fs         pure calculation pipeline
-  Infrastructure/Contracts.fs  DTOs at the process boundary
+src/Tracciatura/
+   Domain/Uom/Measures.fs       units of measure, SI and imperial
+   Domain/Uom/UnitSets.fs       SI_ASME_Unicode units set, both conversion directions
+   Domain/Uom/UnitCatalog.fs    process unit families the presentation library lacks
+   Domain/Uom/SystemUnits.fs    the unit each stored quantity is expressed in
+   Domain/Configuration/Defaults.fs  default values, options and paths
+   Domain/Types.fs              domain records and typed errors
+   Domain/Messages.fs           domain diagnostic messages
+   Domain/Pipeline.fs           pure tubesheet layout pipeline
+   Infrastructure/Contracts.fs  DTOs at the process boundary
+   Infrastructure/Dxf/Helpers.fs  common DXF commands and file helpers
+   Infrastructure/Dxf/Writer.fs   ASCII DXF serializer for generated layouts
+   Infrastructure/ConfigurationStore.fs  JSON read/write for domain configuration
   Infrastructure/UnitInterop.fs resolves SystemUnits against NumericInput.Core
   Infrastructure/DomainApi.fs  the pipeline as a C# callable facade
   Infrastructure/FileSystem.fs JSON read/write
   Infrastructure/Logging.fs    Serilog structured logging
   Program.fs                 CLI entry point and orchestration
 
-src/DemoSolution.Empty.App/  C# WPF shell, MVVM over the same pipeline
+src/Tracciatura.App/  C# WPF shell, MVVM over the same pipeline
   Mvvm/                      ObservableObject and RelayCommand, no framework
   ViewModels/MainViewModel.cs state, command and the unit metadata it binds
   MainWindow.xaml            every field bound in XAML, code-behind is empty
 
-tests/DemoSolution.Empty.Tests/
+tests/Tracciatura.Tests/
   UnitSetTests.fs            the units set and its constants
   SystemUnitTests.fs         the system of units and the NumericInput bridge
   PipelineTests.fs           xUnit tests
@@ -120,7 +124,7 @@ These are specific to this repository. Everything else follows the standard.
    must be flagged explicitly.
 
 8. **Units are declared once.** The unit a quantity is stored in belongs in
-   `Domain/SystemUnits.fs` and nowhere else. Never write a unit symbol in a
+   `Domain/Uom/SystemUnits.fs` and nowhere else. Never write a unit symbol in a
    view, a view model or a DTO: read it from `UnitInterop`. `Domain/` must not
    reference `NumericInput.Core`; `Infrastructure/UnitInterop.fs` is the only
    place the two vocabularies meet, and a test enforces that every declared
@@ -130,7 +134,7 @@ These are specific to this repository. Everything else follows the standard.
    the same number in K and in degrees Celsius, so it belongs to the
    multiplicative `TemperatureInterval` family, not to the affine one a
    reading uses. Process quantities with no presentation family go in
-   `Domain/UnitCatalog.fs`. See `docs/SYSTEM_UNITS.md`.
+   `Domain/Uom/UnitCatalog.fs`. See `docs/SYSTEM_UNITS.md`.
 
 Material decisions and pending work go in `AI.md`, appended at the top with an
 ISO date.

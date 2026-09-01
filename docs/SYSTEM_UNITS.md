@@ -2,12 +2,12 @@
 
 ## What declares a unit
 
-`Domain/SystemUnits.fs` is the single place that says which unit this solution
+`Domain/Uom/SystemUnits.fs` is the single place that says which unit this solution
 stores each quantity in. Everything else reads it:
 
 ```text
-Domain/UnitCatalog.fs          declares  the process families and their units
-Domain/SystemUnits.fs          declares  SystemQuantity -> unit + where its
+Domain/Uom/UnitCatalog.fs      declares  the process families and their units
+Domain/Uom/SystemUnits.fs      declares  SystemQuantity -> unit + where its
         |                                alternatives come from
 Infrastructure/UnitInterop.fs  resolves  both sources behind one API
         |
@@ -66,7 +66,7 @@ system by the `degFdiff` and `degCdiff` measures. See
 
 ## The process families
 
-Declared in `Domain/UnitCatalog.fs`. The first unit of each family is its base
+Declared in `Domain/Uom/UnitCatalog.fs`. The first unit of each family is its base
 unit, and every factor is derived from a handful of defined constants at the
 top of the file rather than transcribed, so any row can be checked against its
 definition.
@@ -141,21 +141,22 @@ viscosity, film-coefficient or fouling-resistance family. That is what
 F# units of measure are erased at compile time. A `float<kg/s>` reaches C# as a
 bare `double`: the view model gets no unit safety from the domain's types.
 
-That is why `Infrastructure/DomainApi.fs` exists. It takes plain numbers in the
-declared system units, attaches the measures once, runs the pure pipeline and
-flattens the outcome:
+That is why `Infrastructure/DomainApi.fs` exists. It takes plain numbers at the
+C# boundary, runs the pure pipeline and flattens the outcome. For the current
+tubesheet layout surface, property names deliberately do not encode units:
 
 ```csharp
-ThermalDutyResult result =
-    DomainApi.Run(Name, MassFlow, SpecificHeat, InletTemperature, OutletTemperature);
+TubesheetLayoutResult result =
+  DomainApi.Run(Name, OuterDiameter, EdgeClearance, HoleDiameter, Pitch, SelectedPattern);
 ```
 
-Every field name in `ThermalDutyResult` names its unit (`DutyWatt`,
-`DeltaTemperatureKelvin`), because the type no longer can.
+The UI labels and documentation state that geometry is interpreted in
+millimetres; the API keeps names such as `OuterDiameter`, `UsableRadius`,
+`Abscissa` and `Ordinate` free of unit suffixes.
 
 ## The shell
 
-`src/DemoSolution.Empty.App` is a WPF window over the same pipeline the console
+`src/Tracciatura.App` is a WPF window over the same pipeline the console
 app runs. It is MVVM with no framework: `ObservableObject` and `RelayCommand`
 are the whole infrastructure, the code-behind only sets the `DataContext`, and
 every field is bound in XAML.
@@ -164,16 +165,5 @@ every field is bound in XAML.
 .\macro\run-app.ps1
 ```
 
-What the input control adds, all of it from `NumericInput.WPF`, on the fields
-whose units it carries:
-
-- click the unit symbol to switch to any other unit of its family;
-- type the unit with the number (`80 degC`) and it converts on entry, or
-  refuses if the family does not match;
-- start with `=` for an expression, such as `=2.5*1.2`.
-
-The right-hand panel carries a converter that reaches **every** quantity and
-every unit, including the process families the control knows nothing about. It
-opens on the temperature difference, where 40 K reads as 40 deltaC and 72
-deltaF. Below it is the declaration itself, so the tables above and the running
-window cannot drift apart.
+The left panel collects tubesheet geometry and the target DXF path. The right
+panel shows the generated hole table after running the layout.

@@ -17,7 +17,7 @@ requires one) to publish the produced package explicitly.
 #>
 
 $root = Split-Path -Parent $PSScriptRoot
-$projectPath = Join-Path $root "src\DemoSolution.Empty\DemoSolution.Empty.fsproj"
+$projectPath = Join-Path $root "src\Tracciatura\Tracciatura.fsproj"
 
 if (-not $OutputPath) {
     $OutputPath = Join-Path $root "artifacts\nuget"

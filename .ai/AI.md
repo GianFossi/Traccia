@@ -1,6 +1,6 @@
 # AI.md — project memory
 
-Append-only memory for **DemoSolution.Empty** (`DOC-3`). Records current
+Append-only memory for **Tracciatura** (`DOC-3`). Records current
 state, non-obvious decisions and pending work, so a new session does not have
 to re-derive them.
 
@@ -11,15 +11,15 @@ the profile.
 ## Current state
 
 - The solution builds and tests clean on .NET 10 in Release: 28/28 unit tests
-  pass, and `macro/run.ps1` reproduces the sample thermal duty of 100000.000 W.
-- Three projects: the F# domain, its xUnit tests, and `DemoSolution.Empty.App`,
+  pass, and `macro/run.ps1` generates the sample tubesheet layout plus DXF.
+- Three projects: the F# domain, its xUnit tests, and `Tracciatura.App`,
   a C# WPF shell over the same pipeline.
 - Domain is pure and stateless; all I/O, JSON and Serilog logging sit in
   `Infrastructure/` and `Program.fs`. `Domain/` does not reference
   `NumericInput.Core`: `Infrastructure/UnitInterop.fs` is the only bridge.
 - Build surface is the `macro/` scripts, wrapped by the VS Code tasks.
 - `macro/format.ps1 -Check` passes across the repository.
-- The repository has a remote, `github.com/GianFossi/DemoSolution.Empty`.
+- The repository has a remote, `github.com/GianFossi/Traccia`.
 
 ## Pending work
 
@@ -34,6 +34,26 @@ the profile.
 
 ## Log
 
+- **2026-09-01** — Implemented the AutoLISP-inspired tubesheet workflow in
+  `Domain/Pipeline.fs`: TEMA/Diamond generation, centering mode, OTL/ITL,
+  tube-count limiting, combined limit mode, pass-lanes, radial ordering and row
+  counts. `DomainApi` now exposes `RunWorkflow`; JSON/API reports include the
+  workflow metadata; DXF output writes OTL/ITL layers.
+- **2026-09-01** — Added `Domain/Configuration/Defaults.fs` for domain-owned
+  defaults, procedure options and paths, plus `Infrastructure/ConfigurationStore.fs`
+  to read/write those values as JSON. `DomainApi.GetDefaultConfiguration` exposes
+  the defaults to the WPF app; `Program.fs` now derives default CLI paths from the
+  domain path defaults.
+- **2026-09-01** — Moved all domain unit-of-measure modules into
+  `Domain/Uom/`: `Measures.fs`, `UnitSets.fs`, `UnitCatalog.fs` and
+  `SystemUnits.fs`. Namespaces stayed `Tracciatura.Domain`, so consumers did
+  not need API changes; only `.fsproj` compile paths changed.
+- **2026-09-01** — Renamed the project to `Tracciatura` and replaced the demo
+  thermal-duty pipeline with a tubesheet holes layout pipeline. `DomainApi.Run`
+  now returns hole coordinates and DXF text; `Program.fs` writes JSON and DXF;
+  `Tracciatura.App` runs the layout and exports DXF. Public geometry property
+  names deliberately do **not** encode units: labels/docs state millimetres.
+
 - **2026-08-29** — **Correction to the entry below.** A temperature
   *difference* was declared not convertible, on the reasoning that kelvin and
   Celsius differ by 273.15. That is true of a **reading** and false of a
@@ -44,7 +64,7 @@ the profile.
   factor of one and `deltaF` carries 5/9. The lesson generalises: "same
   dimension" does not mean "same conversion rule", and the question to ask of a
   quantity is whether it is a point on a scale or an interval between two.
-- **2026-08-29** — Added `Domain/UnitCatalog.fs`, the solution's own catalogue
+- **2026-08-29** — Added `Domain/Uom/UnitCatalog.fs`, the solution's own catalogue
   of process units: 15 families, 83 units, covering the twelve quantities the
   user asked for. It exists because `NumericInput.Core.UnitRegistry` is a
   **closed static table with no registration API**, and of those twelve it
@@ -67,7 +87,7 @@ the profile.
   unit no alias can name is not offered at all. Ordering the list also has to
   compare unit **objects**, not spellings, since "mm2" as declared and "mm²" as
   the resolving key are one unit under two names.
-- **2026-08-29** — Added `Domain/SystemUnits.fs`, the solution's system of
+- **2026-08-29** — Added `Domain/Uom/SystemUnits.fs`, the solution's system of
   units: one row per stored quantity naming its unit, physics family and
   default decimals. It is the single source the C# user interface reads, so no
   unit symbol appears in a view or a view model. The domain names units as
@@ -84,7 +104,7 @@ the profile.
   neighbouring one. A fourth case is ours, not the catalogue's: a temperature
   **difference** is stored in kelvin and would happily convert to Celsius,
   losing 273.15, so it is marked not convertible and a test pins that.
-- **2026-08-29** — Reworked the conversion core of `Domain/UnitSets.fs`. Rows
+- **2026-08-29** — Reworked the conversion core of `Domain/Uom/UnitSets.fs`. Rows
   are looked up through a validated indexed map instead of a list scan, which
   also makes `rowOf` and `constantOf` total; every converter is now one typed
   line over a shared scaling function; and `UnitSet.Invert` adds the reverse of
@@ -95,7 +115,7 @@ the profile.
   `Infrastructure.UnitInterop` audits the set's constants a second time through
   the unit catalogue, an independent route to the same factors, so a wrong
   interop symbol surfaces as a failing test rather than a wrong number.
-- **2026-08-29** — Added `src/DemoSolution.Empty.App`, a C# WPF shell over the
+- **2026-08-29** — Added `src/Tracciatura.App`, a C# WPF shell over the
   same pipeline, and `Infrastructure/DomainApi.fs` for it to call. The facade
   exists because F# units of measure are **erased**: `float<kg/s>` reaches C#
   as a bare `double`, so the boundary is where numbers get their units back and
@@ -104,7 +124,7 @@ the profile.
   decimals from `UnitInterop`. Note for anyone extending the window: a
   `DataGrid` column binds two way by default and throws on the immutable F#
   metadata records, so those columns need an explicit `Mode=OneWay`.
-- **2026-08-28** — Added the SI_ASME_Unicode units set as `Domain/UnitSets.fs`,
+- **2026-08-28** — Added the SI_ASME_Unicode units set as `Domain/Uom/UnitSets.fs`,
   transcribed from the "Edit/Add a Units Set" dialog of a vessel-design tool.
   Deliberate decision: the table stores **the set's own constants verbatim**,
   not exact conversion factors, so a calculation reproduces the source

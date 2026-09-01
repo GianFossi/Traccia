@@ -1,4 +1,4 @@
-# Project Profile — DemoSolution.Empty
+# Project Profile — Tracciatura
 
 Companion to `AI_ENGINEERING_PROJECT_STANDARD.md` (same folder). The standard
 holds the rules; this file holds only what is specific to *this* project.
@@ -15,11 +15,11 @@ add a row to "Declared exceptions" below.
 
 | | |
 |---|---|
-| Product | DemoSolution.Empty |
-| Purpose | standalone F# scaffold for experiments, spikes and architecture-first work |
+| Product | Tracciatura |
+| Purpose | tubesheet holes layout pattern generator with DXF export |
 | Repository | local, not yet published to a remote |
-| Solution | `DemoSolution.Empty.sln` |
-| Entry point | `dotnet run --project src/DemoSolution.Empty -- --input <file> --output <file> --log <file>` |
+| Solution | `Tracciatura.sln` |
+| Entry point | `dotnet run --project src/Tracciatura -- --input <file> --output <file> --dxf <file> --log <file>` |
 
 ## 2. Stack decisions (fills `ARCH-1`)
 
@@ -27,7 +27,7 @@ add a row to "Declared exceptions" below.
 |---|---|
 | Calculation core | F# |
 | Target framework | **.NET 10**, single target, SDK pinned in `global.json` |
-| Application shell | CLI (`Program.fs`) — JSON input, JSON report, file log |
+| Application shell | CLI (`Program.fs`) — JSON input, JSON report, DXF export, file log; C# WPF app |
 | Serialization | `System.Text.Json` |
 | Logging | `Serilog` with the file sink, at the infrastructure boundary only |
 | Tests | xUnit |
@@ -39,8 +39,8 @@ add a row to "Declared exceptions" below.
 | Package | Version | Where | Role |
 |---|---|---|---|
 | `FSharp.Core` | 10.1.301 | both projects | F# core library; must be declared explicitly, see `AGENTS.md` convention 2 |
-| `Serilog` | 4.3.0 | `DemoSolution.Empty` | structured logging at the shell boundary |
-| `Serilog.Sinks.File` | 7.0.0 | `DemoSolution.Empty` | file sink for `logs/` |
+| `Serilog` | 4.3.0 | `Tracciatura` | structured logging at the shell boundary |
+| `Serilog.Sinks.File` | 7.0.0 | `Tracciatura` | file sink for `logs/` |
 | `xunit` | 2.9.3 | tests | test framework |
 | `xunit.runner.visualstudio` | 3.1.4 | tests | test adapter |
 | `Microsoft.NET.Test.Sdk` | 17.14.1 | tests | test host |
@@ -49,16 +49,16 @@ add a row to "Declared exceptions" below.
 
 ## 3. Modules (fills `ARCH-4`)
 
-`DemoSolution.Empty` is a single assembly whose folders carry the standard's
+`Tracciatura` is a single assembly whose folders carry the standard's
 module boundaries:
 
 | Standard module | Here |
 |---|---|
 | Domain / Calculations | `Domain/Pipeline.fs`, `Domain/Types.fs` |
-| Units | `Domain/Measures.fs`, `Domain/UnitSets.fs` |
+| Units | `Domain/Uom/Measures.fs`, `Domain/Uom/UnitSets.fs`, `Domain/Uom/UnitCatalog.fs`, `Domain/Uom/SystemUnits.fs` |
 | Application / Orchestration | `Program.fs` |
-| Persistence / Infrastructure | `Infrastructure/Contracts.fs`, `Infrastructure/FileSystem.fs` |
-| Reporting | the JSON report written by `Infrastructure/FileSystem.fs` |
+| Persistence / Infrastructure | `Infrastructure/Contracts.fs`, `Infrastructure/FileSystem.fs`, `Infrastructure/Dxf.fs` |
+| Reporting | the JSON report and DXF drawing written by `Infrastructure/FileSystem.fs` |
 | Logging | `Infrastructure/Logging.fs` |
 
 Not created, and not needed at this scale: `Validation` as a separate module,
@@ -66,14 +66,10 @@ Not created, and not needed at this scale: `Validation` as a separate module,
 
 ## 4. Engineering scope
 
-A single pure thermal-duty calculation, `Q = m · cp · ΔT`, used as a worked
-example of the architecture rather than as an engineering deliverable. Theory
-and implementation notes are in `docs/THEORY.md` and
-`docs/IMPLEMENTATION_NOTES.md`.
-
-The pipeline itself is the point: validate at the boundary, convert raw values
-into typed quantities, compose pure functions through explicit intermediate
-contracts, keep I/O and logging outside the calculation.
+A pure tubesheet hole layout pipeline. It validates the boundary geometry,
+normalizes it into an explicit intermediate contract, generates square or
+triangular hole centres inside the usable sheet radius, and keeps JSON, DXF,
+logging and file I/O outside the domain.
 
 ## 5. Architecture baseline
 
@@ -123,7 +119,7 @@ See `AGENTS.md`.
 
 ## Changelog
 
-- **2026-08-28** — Profile rewritten for DemoSolution.Empty. The `.ai/` folder
+- **2026-08-28** — Profile rewritten for Tracciatura. The `.ai/` folder
   previously held a verbatim copy of the WHB instruction set, whose identity,
   layout, build commands and Modification Memory Log did not describe this
   repository at all. Same session: central package management, `global.json`,

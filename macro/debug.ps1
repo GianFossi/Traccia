@@ -9,7 +9,7 @@ managed DLL and the native app host can be attached by the VS Code debugger.
 #>
 
 $root = Split-Path -Parent $PSScriptRoot
-$solutionPath = Join-Path $root "DemoSolution.Empty.sln"
+$solutionPath = Join-Path $root "Tracciatura.sln"
 
 # Portable PDBs are required by the coreclr debugger for both launch modes.
 dotnet build $solutionPath `

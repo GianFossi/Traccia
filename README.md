@@ -1,15 +1,17 @@
-# DemoSolution.Empty
+# Tracciatura
 
-Standalone F# demo solution for experiments, spikes and architecture-first work.
+F# core and C# WPF app for generating tubesheet holes layout patterns and
+exporting them as DXF.
 
 The solution is intentionally outside the WHB repository so it can evolve
 freely without affecting the production build graph.
 
 ## Goals
 
-- start from a clean and reusable scaffold
+- generate square and triangular tubesheet hole layouts
+- export the generated hole pattern as ASCII DXF
 - keep the domain pipeline pure and stateless
-- use explicit SI units through F# Units of Measure
+- keep property and variable names free of unit suffixes
 - separate domain calculation code from I/O and orchestration
 - use structured logging for activities, timings and object snapshots
 - provide ready-to-use run, debug and test tasks
@@ -18,11 +20,11 @@ freely without affecting the production build graph.
 
 ```text
 src/                         source projects
-  DemoSolution.Empty/        F# domain, system of units and shells
-  DemoSolution.Empty.App/    C# WPF user interface (MVVM)
+  Tracciatura/                F# domain, configuration, DXF and shell
+  Tracciatura.App/            C# WPF user interface (MVVM)
 tests/                       test projects
 docs/                        general documentation and theory notes
-inputs/                      sample and future input files
+inputs/                      sample input and domain configuration files
 results/                     generated output files
 logs/                        generated log files
 artifacts/                   generated NuGet packages
@@ -110,19 +112,21 @@ Clean generated artifacts:
 
 `F5` in the Run and Debug view offers:
 
-- **Debug DLL** &mdash; launches `dotnet DemoSolution.Empty.dll`
-- **Debug App** &mdash; launches `DemoSolution.Empty.exe`
+- **Debug DLL** &mdash; launches `dotnet Tracciatura.dll`
+- **Debug App** &mdash; launches `Tracciatura.exe`
 - **Debug Attach** &mdash; attaches to an already running process
 
 ## Default sample
 
 The sample input file is [inputs/sample-input.json](inputs/sample-input.json).
-It drives a minimal thermal-duty calculation:
+It drives a tubesheet hole layout calculation for DXF export. The geometry is
+interpreted in millimetres at the boundary, while property names stay unitless:
 
-`duty = massFlow * specificHeat * (inletTemperature - outletTemperature)`
+`outerDiameter`, `edgeClearance`, `holeDiameter`, `pitch`, `pattern`.
 
-All quantities are expressed in SI units and typed in the domain layer through
-F# Units of Measure.
+The pipeline generates hole-centre coordinates for square or triangular layout
+patterns, writes a JSON report and exports an ASCII DXF with the sheet outline,
+centre limit and hole circles.
 
 The shell layer uses `Serilog` to write structured execution logs to `logs/`.
 Each run records:
